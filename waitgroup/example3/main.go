@@ -22,7 +22,7 @@ func main() {
 	wg.Wait()
 	fmt.Println("counter: ", counter)
 
-// ***********************************************************************
+// ---------------------------------------------------
 // fixing a race condition using a mutex
 
 	var mu sync.Mutex
@@ -42,5 +42,22 @@ func main() {
 	}
 	wg.Wait()
 	fmt.Println("counter2: ", counter2)
+// ---------------------------------------------------
 
+	results := make(chan int, 100)
+	func compute(i int) int  {
+		fmt.Println(i*10)
+	}
+	
+	for i := 0; i < 100; i++ {
+		wg.Go(func() {
+			results <- compute(i)
+		})
+	}
+	wg.Wait()
+	close(results)
+
+	for r:= range results {
+		fmt.Println(r)
+	}
 }
