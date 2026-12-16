@@ -3,8 +3,6 @@ package main
 import "fmt"
 
 func main() {
-
-
 	a := 8
 	fmt.Println(&a) 
 
@@ -16,7 +14,6 @@ func main() {
 	ekle(&c)
 	fmt.Println(c)
 }
-
 
 func ekle(v *int) {
 	 *v += 5
