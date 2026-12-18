@@ -20,7 +20,6 @@ func main() {
 	f("direct")  // senkron (doğrudan)
 
 	go f("goroutine")
-
 	go func(msg string) {
 		fmt.Println(msg)
 	}("going")

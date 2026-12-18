@@ -9,13 +9,12 @@ type insan struct {
 	kisi1, kisi2, kisi3 string
 }
 
-var m = map[string]insan {
-	"erkekler": insan{"ali", "efe", "berk"},
-	"kadınlar": insan{"revan", "nil", "idil"},
+var m = map[string]insan{
+	"erkekler": {"ali", "efe", "berk"},
+	"kadınlar": {"revan", "nil", "idil"},
 }
 
 func main() {
-
 	fmt.Println(m)
 	fmt.Println(m["erkekler"])
 	fmt.Println(m["kadınlar"])

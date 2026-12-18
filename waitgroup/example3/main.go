@@ -1,3 +1,4 @@
+
 package main
 
 import (
@@ -5,6 +6,11 @@ import (
 	"sync"
 )
 
+func compute(i int) int {
+	result := i * 10
+	fmt.Println(result)
+	return result
+}
 
 func main() {
 	var wg sync.WaitGroup
@@ -20,10 +26,9 @@ func main() {
 	}
 
 	wg.Wait()
-	fmt.Println("counter: ", counter)
+	fmt.Println("counter:", counter)
 
-// ---------------------------------------------------
-// fixing a race condition using a mutex
+	// Fixing race condition using Mutex
 
 	var mu sync.Mutex
 	counter2 := 0
@@ -40,24 +45,24 @@ func main() {
 			fmt.Println(counter2)
 		}()
 	}
+
 	wg.Wait()
-	fmt.Println("counter2: ", counter2)
-// ---------------------------------------------------
+	fmt.Println("counter2:", counter2)
+
+	// Using channels
 
 	results := make(chan int, 100)
-	func compute(i int) int  {
-		fmt.Println(i*10)
-	}
-	
+
 	for i := 0; i < 100; i++ {
 		wg.Go(func() {
 			results <- compute(i)
 		})
 	}
+
 	wg.Wait()
 	close(results)
 
-	for r:= range results {
+	for r := range results {
 		fmt.Println(r)
 	}
 }
